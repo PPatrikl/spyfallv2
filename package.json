@@ -1,0 +1,11 @@
+{
+  "name": "spyfall",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd spyfall && npm install && npm run build",
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,2541 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d0d0f;
+  --card-bg: rgba(10, 8, 18, 0.75);
+  --accent: #c9a84c;
+  --accent-hover: #b8943a;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-hover: rgba(255, 255, 255, 0.14);
+  --secondary-border: rgba(255, 255, 255, 0.18);
+  --text: #f0ead6;
+  --text-muted: #8a8070;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Full-page background */
+.home-page {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  opacity: 0.18;
+  filter: grayscale(30%) sepia(30%);
+  z-index: 0;
+}
+
+/* Dark vignette over the bg image */
+.home-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.6) 100%);
+  z-index: 1;
+}
+
+/* Card */
+.home-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 48px 48px;
+  background: var(--card-bg);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+  min-width: 300px;
+}
+
+h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: none;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0d0d0f;
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.5);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--text);
+  border: 1px solid var(--secondary-border);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-hover);
+}
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* CreateGame / shared card layout */
+.page-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.guess-who-lobby {
+  width: 100%;
+  padding: 24px 16px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px 40px;
+  background: var(--card-bg);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+  text-shadow: none;
+}
+
+.back-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--text);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.input {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  color: var(--text);
+  font-size: 1rem;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: rgba(201, 168, 76, 0.5);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.08);
+}
+
+.select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a8070' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.select option {
+  background: #1a1a2e;
+}
+
+.room-code-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: rgba(201, 168, 76, 0.07);
+  border: 1px dashed rgba(201, 168, 76, 0.4);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  width: 100%;
+}
+
+.room-code-btn:hover {
+  background: rgba(201, 168, 76, 0.12);
+  border-color: rgba(201, 168, 76, 0.7);
+}
+
+.room-code-btn.copied {
+  border-color: rgba(100, 200, 120, 0.6);
+  background: rgba(100, 200, 120, 0.07);
+}
+
+.room-code-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--accent);
+  font-family: var(--font);
+}
+
+.room-code-hint {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.room-code-btn.copied .room-code-hint {
+  color: rgba(100, 200, 120, 0.9);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Create game two-column layout */
+.create-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 32px 16px;
+}
+
+.guess-who-lobby .create-layout {
+  width: min(100%, 1200px);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.guess-who-lobby .create-layout > .card:first-child {
+  flex: 1 1 320px;
+}
+
+.guess-who-lobby .players-card {
+  flex: 1 1 220px;
+}
+
+.guess-who-lobby-board {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: none;
+}
+
+.guess-who-ready {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.guess-who-ready.ready {
+  color: #75d596;
+}
+
+.guess-who-lobby-hint {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.guess-who-category-options {
+  display: flex;
+  gap: 10px;
+}
+
+.guess-who-category-option {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.guess-who-category-option:has(input:checked) {
+  border-color: rgba(201, 168, 76, 0.55);
+  background: rgba(201, 168, 76, 0.08);
+}
+
+.guess-who-category-option input {
+  accent-color: var(--accent);
+}
+
+.guess-who-category-hint {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .create-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .guess-who-lobby .create-layout {
+    gap: 14px;
+    padding: 16px 0;
+  }
+
+  .guess-who-lobby .create-layout > .card:first-child,
+  .guess-who-lobby .players-card {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
+
+/* Spy count toggle */
+.spy-count-group {
+  display: flex;
+  gap: 10px;
+}
+
+.game-mode-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-mode-group .spy-count-btn {
+  width: 100%;
+  flex: none;
+}
+
+.spy-count-btn {
+  flex: 1;
+  padding: 11px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-family: var(--font);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.spy-count-btn:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  color: var(--text);
+}
+
+.spy-count-btn.active {
+  background: rgba(201, 168, 76, 0.12);
+  border-color: rgba(201, 168, 76, 0.6);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Players card */
+.players-card {
+  min-width: 220px;
+  max-width: 260px;
+}
+
+@media (max-width: 700px) {
+  .players-card {
+    max-width: 100%;
+  }
+}
+
+.players-count {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-top: -8px;
+}
+
+.players-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 3px;
+  font-size: 0.95rem;
+}
+
+.player-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.player-empty {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  justify-content: center;
+  border-style: dashed;
+}
+
+.player-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf76;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(76, 175, 118, 0.6);
+}
+
+/* Join game */
+.code-input {
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.input-error {
+  border-color: rgba(220, 80, 80, 0.6) !important;
+}
+
+.input-error-msg {
+  font-size: 0.8rem;
+  color: #e06060;
+  letter-spacing: 0.5px;
+}
+
+/* Readonly fields */
+.readonly-field {
+  color: var(--text-muted);
+  cursor: default;
+  pointer-events: none;
+}
+
+.room-code-static {
+  padding: 12px 18px;
+  background: rgba(201, 168, 76, 0.07);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 3px;
+}
+
+.room-code-static .room-code-text {
+  font-size: 1.5rem;
+}
+
+/* Waiting banner */
+.waiting-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.waiting-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Player badges */
+.player-self {
+  border-color: rgba(201, 168, 76, 0.25);
+}
+
+.player-you-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.player-host-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.guess-who-lobby .player-item {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.guess-who-lobby .guess-who-ready {
+  flex: 1 1 100%;
+  min-width: 0;
+  margin-left: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Locations list */
+.locations-card {
+  max-width: 560px;
+  padding: 32px 28px;
+}
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.location-item {
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.locations-count {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-top: -8px;
+}
+
+
+/* ── Scoreboard ── */
+.scoreboard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 3px;
+  font-size: 0.9rem;
+}
+
+.score-row.score-leader {
+  border-color: rgba(201,168,76,0.35);
+  background: rgba(201,168,76,0.06);
+}
+
+.score-rank {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  min-width: 20px;
+}
+
+.score-name {
+  flex: 1;
+  color: var(--text);
+}
+
+.score-pts {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ── Game screen ── */
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.guess-who-game {
+  width: min(100%, 1800px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 12px clamp(12px, 2vw, 28px) 20px;
+}
+
+.guess-who-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.guess-who-eyebrow {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.guess-who-header h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: clamp(2px, 0.6vw, 5px);
+}
+
+.guess-who-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guess-who-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.88rem;
+}
+
+.guess-who-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.guess-who-controls .game-timer {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.guess-who-controls .game-timer-display {
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+
+.guess-who-turn-hint {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.guess-who-guess-btn {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+  padding: 12px 24px;
+}
+
+.guess-who-announcement {
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+
+.guess-who-announcement.correct {
+  border-color: rgba(76, 175, 118, 0.6);
+  color: #75d596;
+}
+
+.guess-who-announcement.incorrect {
+  border-color: rgba(220, 80, 80, 0.6);
+  color: #f08080;
+}
+
+.guess-who-announcement.game-over {
+  border-color: rgba(201, 168, 76, 0.6);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.guess-who-lobby-btn {
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.guess-who-lobby-btn:hover {
+  border-color: rgba(201, 168, 76, 0.5);
+  color: var(--text);
+}
+
+.guess-who-board-section {
+  padding-top: 14px;
+}
+
+.guess-who-board-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.guess-who-board-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.guess-who-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.guess-who-zoom-btn {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.guess-who-zoom-btn:hover:not(:disabled) {
+  background: rgba(201, 168, 76, 0.2);
+}
+
+.guess-who-zoom-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.guess-who-zoom-value {
+  min-width: 3.5em;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.guess-who-sort-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.guess-who-sort-toggle.active {
+  border-color: rgba(201, 168, 76, 0.55);
+  color: var(--accent);
+}
+
+.guess-who-sort-switch {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.16s;
+}
+
+.guess-who-sort-switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #eee;
+  content: '';
+  transition: transform 0.16s;
+}
+
+.guess-who-sort-toggle.active .guess-who-sort-switch {
+  background: rgba(201, 168, 76, 0.55);
+}
+
+.guess-who-sort-toggle.active .guess-who-sort-switch::after {
+  transform: translateX(13px);
+}
+
+.guess-who-undo-btn {
+  padding: 7px 10px;
+  border: 1px solid rgba(224, 91, 91, 0.35);
+  border-radius: 6px;
+  background: rgba(224, 91, 91, 0.08);
+  color: #f08080;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.guess-who-undo-btn:hover:not(:disabled) {
+  border-color: rgba(224, 91, 91, 0.7);
+  background: rgba(224, 91, 91, 0.16);
+}
+
+.guess-who-undo-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.guess-who-board-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.guess-who-board-status strong {
+  color: var(--text);
+}
+
+.guess-who-remaining {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.guess-who-remaining-help {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.guess-who-remaining-help summary {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: #69a9ff;
+  cursor: help;
+  list-style: none;
+}
+
+.guess-who-remaining-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.guess-who-remaining-help summary:hover,
+.guess-who-remaining-help[open] summary,
+.guess-who-remaining-help:focus-within summary {
+  background: rgba(93, 159, 242, 0.15);
+  color: #91c0ff;
+}
+
+.guess-who-remaining-help summary svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.guess-who-remaining-tooltip {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  right: 0;
+  display: none;
+  width: max-content;
+  min-width: 210px;
+  max-width: min(300px, 80vw);
+  max-height: 280px;
+  padding: 12px 14px;
+  overflow-y: auto;
+  border: 1px solid rgba(93, 159, 242, 0.45);
+  border-radius: 8px;
+  background: #171b24;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.guess-who-remaining-help:hover .guess-who-remaining-tooltip,
+.guess-who-remaining-help:focus-within .guess-who-remaining-tooltip,
+.guess-who-remaining-help[open] .guess-who-remaining-tooltip {
+  display: block;
+}
+
+.guess-who-remaining-tooltip ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+  margin: 9px 0 0;
+  padding-left: 16px;
+  color: #b9d5fb;
+}
+
+.guess-who-remaining-tooltip p {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+}
+
+.guess-who-board-heading h2 {
+  color: var(--accent);
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  letter-spacing: 1px;
+}
+
+.guess-who-board-heading p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.guess-who-board-count {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.guess-who-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--guess-who-card-min-width, 150px)), 1fr));
+  gap: clamp(6px, 0.8vw, 12px);
+}
+
+.guess-who-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 6px 5px 7px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 8px;
+  background: linear-gradient(155deg, rgba(37, 32, 24, 0.95), rgba(17, 16, 20, 0.98));
+  color: var(--text);
+  font-family: var(--font);
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.16s, box-shadow 0.16s;
+}
+
+.guess-who-card-main {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.guess-who-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 168, 76, 0.65);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.guess-who-card.selected {
+  border: 2px solid #4caf76;
+  padding: 5px 4px 6px;
+  background: linear-gradient(155deg, rgba(39, 77, 54, 0.4), rgba(17, 28, 22, 0.98));
+  box-shadow: 0 0 0 2px rgba(76, 175, 118, 0.16), 0 0 18px rgba(76, 175, 118, 0.18);
+}
+
+.guess-who-card.crossed {
+  border: 2px solid #e05b5b;
+  padding: 5px 4px 6px;
+  box-shadow: 0 0 0 3px rgba(224, 91, 91, 0.22);
+}
+
+.guess-who-card.guess-candidate {
+  border: 2px solid #5d9ff2;
+  padding: 5px 4px 6px;
+  background: linear-gradient(155deg, rgba(39, 62, 91, 0.55), rgba(17, 22, 32, 0.98));
+  box-shadow: 0 0 0 3px rgba(93, 159, 242, 0.22), 0 0 18px rgba(93, 159, 242, 0.2);
+}
+
+.guess-who-card.disabled {
+  cursor: default;
+}
+
+.guess-who-card.disabled:hover {
+  transform: none;
+}
+
+.guess-who-pin {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(13, 13, 15, 0.78);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+}
+
+.guess-who-pin svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.guess-who-pin:hover,
+.guess-who-pin.pinned {
+  border-color: rgba(255, 171, 64, 0.8);
+  background: rgba(49, 33, 14, 0.94);
+  color: #ffab40;
+}
+
+.guess-who-pin.pinned svg {
+  transform: rotate(-35deg);
+}
+
+.guess-who-opponent-cross {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid rgba(255, 171, 64, 0.75);
+  border-radius: 50%;
+  background: rgba(28, 20, 12, 0.88);
+  color: #ffab40;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.guess-who-card-name.own-secret-person-name {
+  color: #75d596;
+}
+
+.guess-who-secret-mark {
+  color: #75d596;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.guess-who-card-main:disabled {
+  cursor: not-allowed;
+}
+
+.guess-who-card-main:disabled:hover {
+  transform: none;
+}
+
+.guess-who-card-number {
+  align-self: flex-start;
+  padding-right: 24px;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.guess-who-portrait {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 30%, rgba(201, 168, 76, 0.2), rgba(11, 11, 14, 0.9) 70%);
+}
+
+.guess-who-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+.guess-who-portrait svg {
+  width: 42%;
+  fill: rgba(201, 168, 76, 0.48);
+}
+
+.guess-who-card-name {
+  max-width: 100%;
+  min-height: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-size: clamp(0.62rem, 0.85vw, 0.76rem);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.guess-who-selected-mark {
+  color: #75d596;
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Yläpalkki */
+.game-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.game-player-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.game-player-name {
+  color: var(--text);
+}
+
+.game-player-score {
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 16px;
+  text-align: center;
+}
+
+.battleground-game {
+  width: min(100%, 1480px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 48px) 40px;
+  color: var(--text);
+}
+
+.battleground-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.battleground-eyebrow {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.battleground-header h1 {
+  color: var(--accent);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: clamp(2px, 0.6vw, 5px);
+}
+
+.battleground-subtitle {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  letter-spacing: 1px;
+}
+
+.battleground-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.battleground-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.88rem;
+}
+
+.battleground-player-marker {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.battleground-player-marker.player-1 {
+  background: #d36a55;
+  box-shadow: 0 0 8px rgba(211, 106, 85, 0.65);
+}
+
+.battleground-player-marker.player-2 {
+  background: #6f9bd4;
+  box-shadow: 0 0 8px rgba(111, 155, 212, 0.65);
+}
+
+.battleground-map-section {
+  padding-top: 22px;
+}
+
+.battleground-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.battleground-map-heading h2 {
+  color: var(--accent);
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  letter-spacing: 1px;
+}
+
+.battleground-map-heading p,
+.battleground-map-note {
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.battleground-map-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.32);
+  border-radius: 12px;
+  background: #526f3e;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+.battleground-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.battleground-map-border {
+  fill: none;
+  stroke: rgba(240, 226, 180, 0.6);
+  stroke-width: 4px;
+}
+
+.battleground-deployment-zone {
+  fill: rgba(28, 35, 26, 0.1);
+  stroke-width: 3px;
+  stroke-dasharray: 10 9;
+}
+
+.battleground-deployment-zone.player-one-zone {
+  fill: rgba(211, 106, 85, 0.12);
+  stroke: rgba(235, 138, 110, 0.76);
+}
+
+.battleground-deployment-zone.player-two-zone {
+  fill: rgba(91, 139, 202, 0.13);
+  stroke: rgba(130, 177, 235, 0.8);
+}
+
+.battleground-zone-label {
+  fill: #f5eddb;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  paint-order: stroke;
+  stroke: rgba(22, 30, 23, 0.75);
+  stroke-linejoin: round;
+  stroke-width: 5px;
+  text-transform: uppercase;
+}
+
+.battleground-zone-label.player-one-label {
+  fill: #ffd1bf;
+}
+
+.battleground-zone-label.player-two-label {
+  fill: #d2e4ff;
+}
+
+.battleground-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 4px 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.battleground-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.battleground-map-legend i {
+  display: inline-block;
+  width: 16px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.legend-river {
+  background: #59aab5;
+}
+
+.legend-bridge {
+  background: #9c7042;
+}
+
+.legend-hill {
+  background: #bdad75;
+}
+
+.legend-team {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+}
+
+.legend-team.orcs {
+  background: #bd6047;
+}
+
+.legend-team.soldiers {
+  background: #5689c4;
+}
+
+.battleground-map-note {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.battleground-economy {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.battleground-money {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 120px;
+}
+
+.battleground-money-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.battleground-money small,
+.battleground-money strong {
+  display: block;
+}
+
+.battleground-money small {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.battleground-money strong {
+  margin-top: 2px;
+  color: #f0d88f;
+  font-size: 1rem;
+}
+
+.battleground-ready-status {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.battleground-unit-icon {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+
+.battleground-buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 5px;
+  background: rgba(201, 168, 76, 0.1);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.battleground-buy-btn:hover:not(:disabled) {
+  border-color: rgba(201, 168, 76, 0.7);
+  background: rgba(201, 168, 76, 0.2);
+}
+
+.battleground-buy-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.battleground-reserve-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.battleground-reserve-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 12px;
+  padding: 9px;
+  border: 1px solid rgba(201, 168, 76, 0.28);
+  border-radius: 8px;
+  background: rgba(24, 25, 22, 0.96);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
+  scrollbar-width: thin;
+}
+
+.battleground-reserve-toolbar > strong {
+  flex: 0 0 auto;
+  padding: 0 5px;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+.battleground-reserve-unit {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.battleground-reserve-quick-item {
+  flex: 0 0 auto;
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+.battleground-reserve-quick-item .battleground-unit-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.battleground-reserve-adjust {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.battleground-reserve-adjust.buy {
+  border-color: rgba(76, 175, 118, 0.4);
+  background: rgba(76, 175, 118, 0.13);
+  color: #91e1a9;
+}
+
+.battleground-reserve-adjust.sell {
+  border-color: rgba(220, 115, 91, 0.4);
+  background: rgba(220, 115, 91, 0.11);
+  color: #f09b83;
+}
+
+.battleground-reserve-adjust:hover:not(:disabled) {
+  filter: brightness(1.3);
+}
+
+.battleground-reserve-adjust:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.battleground-reserve-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.battleground-reserve-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.battleground-reserve-item .battleground-unit-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.battleground-reserve-item strong {
+  color: var(--accent);
+}
+
+.battleground-reserve-item.selected {
+  border-color: rgba(201, 168, 76, 0.65);
+  background: rgba(201, 168, 76, 0.14);
+}
+
+.battleground-reserve-item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.battleground-ready-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.battleground-turn-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.battleground-dice-result {
+  display: grid;
+  min-width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0 10px;
+  border: 1px solid rgba(201, 168, 76, 0.6);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fff8df, #d7c28a);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  color: #28251b;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.battleground-turn-instruction {
+  max-width: 220px;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.battleground-game-over {
+  color: #ffe28b;
+  font-size: 0.95rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.battleground-aim-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.battleground-move-overlay,
+.battleground-projectile-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.battleground-move-grid-background {
+  fill: rgba(12, 31, 21, 0.2);
+}
+
+.battleground-move-cell {
+  fill: rgba(114, 230, 150, 0.31);
+  stroke: rgba(184, 255, 203, 0.88);
+  stroke-width: 1.2;
+}
+
+.battleground-move-grid-lines {
+  fill: none;
+  stroke: rgba(231, 245, 209, 0.44);
+  stroke-width: 1;
+}
+
+.battleground-aim-sector {
+  fill: rgba(255, 220, 112, 0.2);
+  stroke: rgba(255, 220, 112, 0.55);
+  stroke-width: 1.5;
+}
+
+.battleground-aim-line {
+  fill: none;
+  stroke: #ffe28b;
+  stroke-dasharray: 7 5;
+  stroke-width: 2.5;
+}
+
+.battleground-aim-line.locked {
+  stroke: #ff8d53;
+  stroke-dasharray: 5 4;
+  stroke-width: 3;
+}
+
+.battleground-aim-marker {
+  fill: #fff0b5;
+  stroke: #e66b38;
+  stroke-width: 3;
+}
+
+.battleground-projectile {
+  stroke: #fff0b5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px rgba(255, 238, 160, 0.95));
+}
+
+.battleground-projectile.cannon {
+  stroke: #ff9b48;
+  stroke-width: 5;
+}
+
+.battleground-projectile.cannon circle {
+  fill: #302820;
+  stroke: #ffd17b;
+}
+
+.battleground-projectile.crossbow {
+  stroke: #e6e8d9;
+  stroke-width: 3;
+}
+
+.battleground-projectile.archer {
+  stroke: #d7bc77;
+  stroke-width: 2.5;
+}
+
+.battleground-projectile.soldier {
+  fill: #d8e8f1;
+  stroke: #f4f0dc;
+  stroke-width: 1.5;
+}
+
+.battleground-impact circle {
+  fill: rgba(241, 91, 61, 0.24);
+  stroke: #ff7156;
+  stroke-width: 3;
+}
+
+.battleground-impact.hit circle {
+  fill: rgba(255, 193, 75, 0.35);
+  stroke: #ffe28b;
+}
+
+.battleground-impact text {
+  fill: #fff4cd;
+  font-size: 15px;
+  font-weight: 900;
+  paint-order: stroke;
+  stroke: rgba(24, 22, 17, 0.95);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.battleground-shot-result {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto;
+  padding: 10px 14px;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: 6px;
+  background: rgba(201, 168, 76, 0.08);
+  color: #efd58e;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.battleground-ready-player {
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.battleground-ready-btn {
+  padding: 9px 16px;
+  border: 1px solid rgba(76, 175, 118, 0.55);
+  border-radius: 5px;
+  background: rgba(76, 175, 118, 0.14);
+  color: #8fe0a8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.battleground-ready-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.battleground-map-frame .battleground-unit-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.battleground-placed-unit {
+  position: absolute;
+  display: grid;
+  width: clamp(30px, 4vw, 48px);
+  height: clamp(30px, 4vw, 48px);
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: rgba(28, 32, 28, 0.88);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+  pointer-events: auto;
+}
+
+.battleground-placed-unit.selectable {
+  cursor: pointer;
+}
+
+.battleground-placed-unit.selectable:hover,
+.battleground-placed-unit.selected {
+  z-index: 2;
+  outline: 3px solid #ffe28b;
+  outline-offset: 3px;
+  box-shadow: 0 0 16px rgba(255, 226, 139, 0.72), 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.battleground-placed-unit.orcs {
+  color: #e57a5b;
+}
+
+.battleground-placed-unit.soldiers {
+  color: #85b7f3;
+}
+
+.battleground-placed-unit.king {
+  width: clamp(42px, 5.5vw, 62px);
+  height: clamp(42px, 5.5vw, 62px);
+  border: 3px solid #f3cf68;
+  background: rgba(43, 34, 20, 0.94);
+  box-shadow: 0 0 15px rgba(255, 210, 90, 0.45), 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.battleground-placed-unit.assassin {
+  border-color: #d6d7dc;
+  background: rgba(25, 26, 31, 0.96);
+  box-shadow: 0 0 12px rgba(210, 215, 225, 0.4), 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.battleground-placed-unit.king.selectable:hover,
+.battleground-placed-unit.king.selected {
+  outline-color: #fff0ac;
+  box-shadow: 0 0 21px rgba(255, 226, 139, 0.9), 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.battleground-placed-unit .battleground-unit-icon {
+  width: 82%;
+  height: 82%;
+}
+
+.battleground-unit-count {
+  position: absolute;
+  right: -7px;
+  bottom: -5px;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0 3px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: #24251f;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.battleground-placement-dialog {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: min(260px, calc(100% - 28px));
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  border-radius: 9px;
+  background: rgba(24, 25, 22, 0.96);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  color: var(--text);
+}
+
+.battleground-placement-dialog > strong {
+  color: var(--accent);
+}
+
+.battleground-placement-dialog label {
+  display: grid;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.battleground-placement-dialog input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text);
+  font: inherit;
+}
+
+.battleground-placement-close {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.battleground-map-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 2px;
+}
+
+.battleground-selected-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.battleground-selected-reserve .battleground-unit-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.battleground-selected-reserve button,
+.battleground-tab-link {
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.battleground-tab-link:hover,
+.battleground-selected-reserve button:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  color: var(--accent);
+}
+
+.battleground-action-error {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto;
+  padding: 9px 13px;
+  border: 1px solid rgba(220, 80, 80, 0.4);
+  border-radius: 5px;
+  color: #f08080;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.battleground-phase-banner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto;
+  padding: 12px 16px;
+  border: 1px solid rgba(76, 175, 118, 0.5);
+  border-radius: 6px;
+  background: rgba(76, 175, 118, 0.08);
+  color: #8fe0a8;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .guess-who-controls {
+    gap: 14px;
+  }
+
+  .guess-who-header {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .battleground-game {
+    padding-top: 16px;
+  }
+
+  .battleground-map-section {
+    padding-top: 16px;
+  }
+
+  .battleground-economy {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .battleground-ready-status {
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .battleground-ready-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .guess-who-board-heading {
+    align-items: flex-start;
+  }
+
+  .guess-who-board-tools {
+    align-items: flex-end;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+}
+
+/* Pääsisältö */
+.game-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 48px 24px;
+}
+
+/* Kello */
+.game-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.game-timer-display {
+  font-size: 5rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+}
+
+.game-timer.running .game-timer-display {
+  color: var(--accent);
+}
+
+.game-timer.done .game-timer-display {
+  color: #e06060;
+}
+
+.game-timer-btn {
+  padding: 10px 32px;
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: 3px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.game-timer-btn:hover {
+  background: rgba(201, 168, 76, 0.22);
+}
+
+.end-round-btn {
+  border-color: rgba(220, 80, 80, 0.4);
+  color: #e06060;
+}
+
+.end-round-btn:hover {
+  background: rgba(220, 80, 80, 0.12) !important;
+  border-color: rgba(220, 80, 80, 0.7) !important;
+}
+
+.game-timer-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.game-timer-status {
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Paikka & rooli kortit */
+.game-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 48px;
+  background: var(--card-bg);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 4px;
+  min-width: 200px;
+}
+
+.game-card.spy-card {
+  border-color: rgba(220, 80, 80, 0.4);
+  background: rgba(220, 80, 80, 0.05);
+}
+
+.game-card-label {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.game-card-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+}
+
+.spy-card .game-card-value {
+  color: #e06060;
+}
+
+.spy-hint {
+  font-size: 0.9rem;
+  color: #e06060;
+  opacity: 0.8;
+  letter-spacing: 0.5px;
+  text-align: center;
+  max-width: 400px;
+}
+
+/* ── Spy location list ── */
+.spy-locations {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.spy-locations-label {
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.spy-locations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.spy-loc-btn {
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.spy-loc-btn:hover {
+  border-color: rgba(220,80,80,0.4);
+  color: var(--text);
+}
+
+.spy-loc-btn.crossed {
+  background: rgba(220,80,80,0.07);
+  border-color: rgba(220,80,80,0.3);
+  color: rgba(220,80,80,0.4);
+  text-decoration: line-through;
+}
+
+.spy-loc-btn.guessed {
+  background: rgba(60,180,80,0.12);
+  border-color: rgba(60,180,80,0.5);
+  color: rgba(100,220,120,0.9);
+  font-weight: 600;
+}
+
+/* ── Voting ── */
+.voting-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.voting-header h2 {
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.voting-sub {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.voting-waiting {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.voting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.voting-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 1rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.voting-btn:hover:not(:disabled) {
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(201,168,76,0.08);
+}
+
+.voting-btn.voted {
+  border-color: rgba(201,168,76,0.7);
+  background: rgba(201,168,76,0.12);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.voting-btn.dimmed {
+  opacity: 0.35;
+}
+
+.result-spy-guess {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.live-vote-count {
+  background: rgba(201,168,76,0.2);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 12px;
+  padding: 1px 8px;
+  font-size: 0.8rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.result-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.result-role-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.result-role {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.result-role-spy {
+  color: rgba(220,80,80,0.8);
+  font-weight: 600;
+  font-style: normal;
+}
+
+.voted-end {
+  opacity: 0.6;
+}
+
+.voting-btn.no-spy-btn {
+  border-color: rgba(150,150,200,0.3);
+  color: rgba(200,200,255,0.7);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.voting-check {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+/* ── Result ── */
+.result-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 48px;
+  background: var(--card-bg);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+}
+
+.result-caught {
+  font-size: 2rem;
+  color: #4caf76;
+  letter-spacing: 1px;
+}
+
+.result-escaped {
+  font-size: 2rem;
+  color: #e06060;
+  letter-spacing: 1px;
+}
+
+.result-label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.result-spies, .result-location {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.result-spy-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e06060;
+}
+
+.result-place {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.result-votes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.result-vote-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 3px;
+  font-size: 0.9rem;
+}
+
+.result-vote-count {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.result-winner {
+  font-size: 1rem;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+}

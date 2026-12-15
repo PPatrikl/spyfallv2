@@ -1,0 +1,5 @@
+node_modules/
+server/node_modules/
+spyfall/node_modules/
+spyfall/dist/
+.env
